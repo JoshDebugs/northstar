@@ -1,26 +1,273 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   NORTHSTAR — "JARVIS" design system
+   Deep-space near-black, holographic cyan, glass console panels.
+   The homepage is a hand-built 3D universe of glowing nodes.
+   ============================================================ */
+
+@theme {
+  /* Canvas — the void (not pure black, so additive bloom lifts off it) */
+  --color-bg: #05070e;
+  --color-bg-elev: #0a0f1a;
+
+  /* Glass console surfaces */
+  --color-surface: rgba(13, 20, 33, 0.55);
+  --color-surface-2: rgba(15, 23, 38, 0.72);
+  --color-border: rgba(120, 200, 255, 0.12);
+  --color-border-strong: rgba(120, 200, 255, 0.24);
+
+  /* Holographic text */
+  --color-fg: #e8f1ff;
+  --color-muted: #8aa0bd;
+  --color-faint: #5a6b85;
+
+  /* Signature accents */
+  --color-accent: #5ed6ff; /* holographic cyan */
+  --color-accent-2: #6d5efc; /* holo-violet */
+
+  /* The four pillars — brightened for additive glow on near-black */
+  --color-body: #34e2c0; /* teal-mint */
+  --color-mind: #b794ff; /* holo-indigo */
+  --color-people: #ff5d8f; /* rose */
+  --color-craft: #ffb454; /* amber-gold */
+
+  /* Semantic */
+  --color-good: #34e2c0;
+  --color-warn: #ffb454;
+  --color-bad: #ff5d6b;
+
+  /* Fonts (wired in layout.tsx via next/font) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-condensed: var(--font-inter), ui-sans-serif, sans-serif;
+  --font-blackletter: var(--font-inter), ui-sans-serif, sans-serif;
+
+  /* Radii */
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
+
+  /* Animations */
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-breathe: breathe 4.5s ease-in-out infinite;
+  --animate-flicker: breathe 4.5s ease-in-out infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
   }
 }
 
+/* ---------------- Base ---------------- */
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  color-scheme: dark;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Ambient deep-space wash for inner (non-canvas) pages */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60% 45% at 50% -8%, rgba(94, 214, 255, 0.1), transparent 70%),
+    radial-gradient(45% 45% at 92% 100%, rgba(109, 94, 252, 0.1), transparent 72%),
+    radial-gradient(130% 120% at 50% 50%, transparent 55%, rgba(2, 3, 8, 0.85) 100%);
+  pointer-events: none;
+}
+/* Faint Blender-grid of cyan dots */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(120, 200, 255, 0.05) 1px, transparent 1.4px);
+  background-size: 30px 30px;
+  background-position: -15px -15px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------- Scrollbar ---------------- */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 200, 255, 0.18);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 200, 255, 0.32);
+  background-clip: padding-box;
+}
+
+::selection {
+  background: rgba(94, 214, 255, 0.28);
+  color: #fff;
+}
+
+/* ---------------- Glass console utilities ---------------- */
+@utility glass {
+  background: var(--color-surface);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--color-border);
+  box-shadow:
+    0 1px 0 0 rgba(150, 220, 255, 0.08) inset,
+    0 24px 60px -28px rgba(0, 0, 0, 0.8);
+}
+
+@utility glass-2 {
+  background: var(--color-surface-2);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--color-border-strong);
+  box-shadow:
+    0 1px 0 0 rgba(150, 220, 255, 0.1) inset,
+    0 24px 60px -24px rgba(0, 0, 0, 0.85);
+}
+
+/* Cyan focus / featured ring + glow */
+@utility glow-cyan {
+  box-shadow:
+    0 0 0 1px rgba(94, 214, 255, 0.45),
+    0 0 28px -4px rgba(94, 214, 255, 0.5),
+    0 0 70px -12px rgba(94, 214, 255, 0.35);
+}
+
+/* Animated holographic hairline */
+.hairline {
+  background: linear-gradient(90deg, transparent, var(--color-accent), var(--color-accent-2), transparent);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Brand / gradient text */
+.text-brand {
+  background: linear-gradient(100deg, #e8f1ff 0%, #5ed6ff 45%, #6d5efc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+.font-blackletter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+.kicker {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* legacy utilities — neutralised so older markup stays clean */
+.prophet-rule {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.star-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--color-faint);
+}
+.star-rule::before,
+.star-rule::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-border);
+}
+.col-rule {
+  border-left: 1px solid var(--color-border);
+}
+.dropcap::first-letter {
+  font-size: 1em;
+}
+.prophet-photo {
+  filter: none;
+}
+.halftone::after {
+  content: none;
+}
+
+/* Entrance helper */
+.rise {
+  animation: var(--animate-rise);
 }
